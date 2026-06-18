@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2>Heart Disease Prediction</h2>
+
+<form method="POST">
+
+<div class="row">
+
+<div class="col-md-4 mb-3">
+<label>Age</label>
+<input type="number" name="age" class="form-control" required>
+</div>
+
+<div class="col-md-4 mb-3">
+<label>Sex (1=Male, 0=Female)</label>
+<input type="number" name="sex" class="form-control" required>
+</div>
+
+<div class="col-md-4 mb-3">
+<label>Chest Pain Type (0-3)</label>
+<input type="number" name="cp" class="form-control" required>
+</div>
+
+<div class="col-md-4 mb-3">
+<label>Resting BP</label>
+<input type="number" name="trestbps" class="form-control" required>
+</div>
+
+<div class="col-md-4 mb-3">
+<label>Cholesterol</label>
+<input type="number" name="chol" class="form-control" required>
+</div>
+
+<div class="col-md-4 mb-3">
+<label>Fasting Blood Sugar</label>
+<input type="number" name="fbs" class="form-control" required>
+</div>
+
+<div class="col-md-4 mb-3">
+<label>Rest ECG (0-2)</label>
+<input type="number" name="restecg" class="form-control" required>
+</div>
+
+<div class="col-md-4 mb-3">
+<label>Max Heart Rate</label>
+<input type="number" name="thalach" class="form-control" required>
+</div>
+
+<div class="col-md-4 mb-3">
+<label>Exercise Angina (0/1)</label>
+<input type="number" name="exang" class="form-control" required>
+</div>
+
+<div class="col-md-4 mb-3">
+<label>Oldpeak</label>
+<input type="number" step="0.1" name="oldpeak" class="form-control" required>
+</div>
+
+<div class="col-md-4 mb-3">
+<label>Slope (0-2)</label>
+<input type="number" name="slope" class="form-control" required>
+</div>
+
+<div class="col-md-4 mb-3">
+<label>CA (0-3)</label>
+<input type="number" name="ca" class="form-control" required>
+</div>
+
+<div class="col-md-4 mb-3">
+<label>Thal (1-3)</label>
+<input type="number" name="thal" class="form-control" required>
+</div>
+
+</div>
+
+<button class="btn btn-danger mt-3">Predict</button>
+
+</form>
+
+{% endblock %}

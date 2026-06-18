@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2>Book Appointment</h2>
+
+<form method="POST">
+
+<div class="mb-3">
+<label>Select Doctor</label>
+<select name="doctor" class="form-control">
+<option>Dr. Smith</option>
+<option>Dr. Johnson</option>
+<option>Dr. Williams</option>
+</select>
+</div>
+
+<div class="mb-3">
+<label>Date</label>
+<input type="date" name="date" class="form-control" required>
+</div>
+
+<div class="mb-3">
+<label>Time</label>
+<input type="time" name="time" class="form-control" required>
+</div>
+
+<button class="btn btn-success">Book Appointment</button>
+
+</form>
+
+{% endblock %}

@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2>Doctor Appointment Panel</h2>
+
+<table class="table table-bordered">
+<tr>
+<th>Patient</th>
+<th>Date</th>
+<th>Time</th>
+<th>Status</th>
+<th>Action</th>
+<th>Doctor Notes</th>
+</tr>
+
+{% for appt in appointments %}
+<tr>
+<td>{{ appt[1] }}</td>
+<td>{{ appt[2] }}</td>
+<td>{{ appt[3] }}</td>
+<td>
+    {% if appt[4] == "Pending" %}
+        <span class="badge bg-warning">Pending</span>
+    {% elif appt[4] == "Approved" %}
+        <span class="badge bg-success">Approved</span>
+    {% else %}
+        <span class="badge bg-danger">Rejected</span>
+    {% endif %}
+</td>
+<td>
+    {% if appt[4] == "Pending" %}
+        <a href="/approve/{{ appt[0] }}" class="btn btn-sm btn-success">Approve</a>
+        <a href="/reject/{{ appt[0] }}" class="btn btn-sm btn-danger">Reject</a>
+    {% else %}
+        -
+    {% endif %}
+</td>
+<td>
+    <form action="/add_notes/{{ appt[0] }}" method="POST">
+        <input type="text" name="notes" value="{{ appt[5] or '' }}" class="form-control">
+        <button class="btn btn-sm btn-info mt-1">Save</button>
+    </form>
+</td>
+</tr>
+{% endfor %}
+
+</table>
+
+{% endblock %}

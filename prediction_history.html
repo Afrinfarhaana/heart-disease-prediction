@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2 class="mb-4">My Prediction History</h2>
+
+{% if data %}
+<table class="table table-bordered table-striped shadow">
+    <thead class="table-dark">
+        <tr>
+            <th>Probability (%)</th>
+            <th>Risk Level</th>
+            <th>Date</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for row in data %}
+        <tr>
+            <td>{{ row[0] }}</td>
+            <td>
+                {% if row[1] == "High Risk" %}
+                    <span class="badge bg-danger">{{ row[1] }}</span>
+                {% elif row[1] == "Moderate Risk" %}
+                    <span class="badge bg-warning text-dark">{{ row[1] }}</span>
+                {% else %}
+                    <span class="badge bg-success">{{ row[1] }}</span>
+                {% endif %}
+            </td>
+            <td>{{ row[2] }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<p>No prediction history found.</p>
+{% endif %}
+
+<a href="/patient_dashboard" class="btn btn-primary mt-3">
+    Back to Dashboard
+</a>
+
+{% endblock %}

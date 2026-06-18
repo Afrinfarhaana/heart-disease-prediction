@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2>Prediction Result</h2>
+
+<div class="card p-4 shadow">
+
+<h4>Probability: {{ probability }}%</h4>
+<h4>Risk Level: {{ risk }}</h4>
+
+<a href="/appointment" class="btn btn-primary mt-3">Book Appointment</a>
+
+</div>
+
+<canvas id="resultChart" class="mt-4"></canvas>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+new Chart(document.getElementById('resultChart'), {
+type: 'bar',
+data: {
+labels: ['Risk Percentage'],
+datasets: [{
+label: 'Probability',
+data: [{{ probability }}]
+}]
+}
+});
+</script>
+
+{% endblock %}
